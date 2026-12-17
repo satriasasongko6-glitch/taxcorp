@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#142b4a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TAXCORP — Corporate Tax Management</title>
 <meta name="claude:search" content="Aplikasi manajemen pajak korporasi untuk menghitung PPh Badan Indonesia. Pengguna mencatat data perusahaan, pendapatan, biaya, dan kredit pajak, lalu melihat ringkasan draf SPT. Tampilan dashboard dengan sidebar biru tua.">
 <style>
@@ -189,4 +189,5 @@ function downloadText(s,name,type){let b=new Blob([s],{type}),a=document.createE
 function clearAll(){let b=window.event&&window.event.currentTarget;if(!window._ca){window._ca=1;if(b&&b.textContent){b.dataset.t=b.textContent;b.textContent='Klik lagi untuk menghapus semua data'}setTimeout(function(){window._ca=0;if(b&&b.dataset.t)b.textContent=b.dataset.t},4000);return}window._ca=0;{try{localStorage.removeItem(KEY)}catch(e){}db=seed();save();go('dashboard')}}
 document.getElementById('today').textContent=new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
 renderAll();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body></html>
